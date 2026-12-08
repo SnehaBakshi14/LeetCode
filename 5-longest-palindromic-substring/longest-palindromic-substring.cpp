@@ -1,41 +1,37 @@
+#include<bits/stdc++.h>
 class Solution {
 public:
-int t[1001][1001];
-int  solve(string&s,int i,int j)
-{
-    if(i>=j)
-    return 1;
-
-    if(t[i][j]!=-1)
+    bool check(string&s , int i ,int j)
     {
-        return t[i][j];
+        if(i >= j)
+        {
+            return true;
+        }
+        if(s[i] == s[j])
+        {
+            return check(s,i+1,j-1);
+        }
+        return false;
     }
-    if(s[i]==s[j])
-    {
-        return t[i][j] = solve (s,i+1,j-1);
-    }
-    return 0;
-}
     string longestPalindrome(string s)
-    {
+     {
         int n = s.length();
-        memset(t,-1,sizeof(t));
-        int max = INT_MIN;
-        int sp =-1;
+        int maxlen = INT_MIN;
+        int startingpoint = -1;
         for(int i =0;i<n;i++)
         {
-            for(int j =i;j<n;j++)
+            for(int j = i;j<n;j++)
             {
-                if(solve(s,i,j) == true)
+                if(check(s,i,j) == true)// if palindrome
                 {
-                    if(j-i+1 > max)
+                    if(j-i+1 > maxlen)// check if length of new substring is greater than maxlen
                     {
-                        max = j-i+1;
-                        sp = i;
+                        maxlen = j-i+1;
+                        startingpoint = i;
                     }
                 }
             }
         }
-        return s.substr(sp,max);
+        return s.substr(startingpoint,maxlen);
     }
 };
